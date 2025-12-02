@@ -1,0 +1,66 @@
+﻿@model IEnumerable<LibraryApp.Models.Staff>
+@{
+    ViewBag.Title = "Staffs Page";
+}
+<h2>Staffs page</h2>
+<p>
+    <a asp-controller="Staff" asp-action="Create" class="btn btn-primary text-success"><i class="bi bi-plus-circle-fill"></i>Add New Staff</a>
+</p>
+<form asp-controller="Staff" asp-action="Index">
+    <p>
+        <label>Staff Name &nbsp;<input type="text" name="searchString" /></label>
+        <input type="submit" value="Search" />&nbsp;&nbsp;&nbsp;&nbsp;
+        <div class=" text-end">
+            <a asp-action="Index" class="btn btn-primary text-primary">Refresh</a>
+            <a asp-controller="Book" asp-action="Index" class="btn btn-primary text-warning">Back</a>
+        </div>
+       
+
+    </p>
+</form>
+<table class="table">
+    <thead>
+        <tr>
+
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+
+            <th>
+                @Html.DisplayNameFor(model => model.StaffNo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PhoneNumber)
+            </th>
+
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            using (Html.BeginForm("Delete", "Staff", new { id = item.Id }))
+            {
+            <tr>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.StaffNo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PhoneNumber)
+                </td>
+
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-secondary text-primary"><i class="bi bi-pencil-square"></i>Edit</a> &nbsp;&nbsp;&nbsp;&nbsp;
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-secondary text-info">Detail</a> &nbsp;&nbsp;&nbsp;&nbsp;
+                        <input type="submit" value="Remove" class="btn text-danger" onclick="return confirm('Are you sure you want to  Remove @item.Name')" />
+                </td>
+            </tr>
+            }
+        }
+    </tbody>
+</table>

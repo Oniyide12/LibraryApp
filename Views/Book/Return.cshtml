@@ -1,0 +1,76 @@
+﻿@model IEnumerable<BorrowedBook>
+@{
+	ViewBag.Title = "Return Book";
+}
+
+<h2>Return Borrowed Book</h2>
+  <form asp-action="Return">
+	<form asp-controller="Book" asp-action="Return">
+		<p>
+			<label>Book Title &nbsp;<input type="text" name="searchString" /></label>
+			<input type="submit" value="Search" />&nbsp;&nbsp;&nbsp;&nbsp;
+			<div class=" text-end">
+				<a asp-action="Return" class="btn btn-primary text-primary">Refresh</a>
+				<a asp-action="Index" class="btn btn-primary text-warning">Back </a>
+			</div>
+		</p>
+	</form>
+	
+<table class="table">
+	
+	<thead>
+		<tr>
+			<th>
+				@Html.DisplayNameFor(Model => Model.Title)
+			</th>
+			<th>
+				@Html.DisplayNameFor(Model => Model.MemberNo)
+			</th>
+			<th>
+				@Html.DisplayNameFor(Model => Model.BorrowedDate)
+			</th>
+			<th>
+				@Html.DisplayNameFor(Model => Model.ExpectedDate)
+			</th>
+		</tr>
+
+	</thead>
+	<tbody>
+
+		@foreach (BorrowedBook i in Model)
+		{
+				
+			<tr>
+				<td>
+					@Html.DisplayFor(modelItem => i.Title)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => i.MemberNo)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => i.BorrowedDate)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => i.ExpectedDate)
+				</td>
+				<td>
+					
+					<div class="form-group">
+							<input type="hidden" asp-for="@i.Id" />
+							<a asp-action="Returned" asp-route-id="@i.Id" class="btn btn-primary text-success">Return</a>&nbsp;
+							
+						   
+					</div>
+
+
+				</td>
+			</tr>
+			
+			
+
+
+		}
+
+	</tbody>
+</table>
+</form>

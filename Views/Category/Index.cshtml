@@ -1,0 +1,57 @@
+﻿@model IEnumerable<LibraryApp.Models.Category>
+@{
+	ViewBag.Title = "Category Page";
+}
+<h2>Category page</h2>
+
+<p>
+    <a asp-controller="Category" asp-action="Create" class="btn btn-primary text-success">  <i class="bi bi-plus-circle-fill"></i>Add New Category</a>
+</p>
+<form asp-controller="Category" asp-action="Index">
+    <p> 
+        <label>Category Name &nbsp;<input type="text" name="searchString" /></label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <input type="submit" value="Search" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        
+        <span>
+            <a asp-action="Index" class="btn btn-secondary text-primary">Refresh</a>
+            <a asp-controller="Book" asp-action="Index" class="btn btn-secondart text-warning">Back</a>
+
+        </span>
+        
+    </p>
+</form>
+<table class="table">
+    <thead>
+        <tr>
+           
+            <th>
+                @Html.DisplayNameFor(model => model.CategoryName)
+            </th>
+           
+            <th>
+                Actions 
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            using (Html.BeginForm("Delete", "Category", new { id = item.Id }))
+            {
+            <tr>
+                
+                <td>
+                    @Html.DisplayFor(modelItem => item.CategoryName)
+                </td>
+               
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-secondary text-primary"><i class="bi bi-pencil-square"></i>Edit</a> &nbsp;&nbsp;&nbsp;&nbsp;
+                    <input type="submit" value="Remove" class="btn text-danger" onclick="return confirm('Are you sure you want to delete Category @item.CategoryName')" />
+                      
+        
+                </td>
+            </tr>
+            }
+        }
+    </tbody>
+</table>

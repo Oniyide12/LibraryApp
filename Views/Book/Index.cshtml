@@ -1,0 +1,83 @@
+﻿@model LibraryApp.Models.BookCategory
+@{
+	ViewBag.Title = "Book Page";
+}
+
+<h1>Book Home</h1>
+<div>
+	<a asp-action="Create" class="btn text-success"><i class="bi bi-plus-circle-fill"></i>Add New Book</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	<a asp-action="Available" class="btn text-success">Borrow a Book</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	<a asp-action="Return" class="btn text-success">Return a Book</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	<a asp-controller="Category" asp-action="Index" class="btn text-success">Category Page</a><br />
+</div>
+<br />
+<div>
+	<form asp-controller="Book" asp-action="Index" method="get">
+		<div>
+			<select asp-for="BookCat" asp-items="Model.Categories">
+				<option value="">All</option>
+			</select>
+			<label>Title: <input type="text" name="SearchString" /></label>
+			<input type="submit" value="Search" />
+			<div class=" text-end">
+				<a asp-action="Index" class="btn btn-primary text-primary">Refresh</a>
+			</div>
+
+
+
+		</div>
+		
+
+	</form>
+</div>
+
+
+
+	
+		<table class="table">
+			<thead>
+				<tr>
+					<th>
+						@Html.DisplayNameFor(model => model.Books![0].Title)
+					</th>
+					<th>
+				        @Html.DisplayNameFor(model => model.Books![0].Author)
+					</th>
+					<th>
+				        @Html.DisplayNameFor(model => model.Books![0].CategoryName)
+					</th>
+				</tr>
+
+			</thead>
+			<tbody>
+
+				@foreach (var i in Model.Books!)
+				{
+			using (Html.BeginForm("Delete", "Book", new { id = i.Id }))
+			{
+					<tr>
+						<td>
+							@Html.DisplayFor(modelItem => i.Title)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => i.Author)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => i.CategoryName)
+						</td>
+						<td>
+					<a asp-action="Details" asp-route-id="@i.Id" class="btn btn-secondary text-info">Details</a>&nbsp;
+					<a asp-action="Edit" asp-route-id="@i.Id" class="btn btn-secondary text-primary"><i class="bi bi-pencil-square"></i>Edit</a>&nbsp;
+						<input type="submit"  value="Remove" class="btn text-danger"  onclick="return confirm('Are you sure you want to  Remove @i.Title')" />
+
+						</td>
+					</tr>
+					}
+
+
+				}
+
+			</tbody>
+		</table>
+
+

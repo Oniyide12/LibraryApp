@@ -1,0 +1,63 @@
+﻿@model IEnumerable<Book>
+@{
+	ViewBag.Title = "Available Book";
+}
+
+<h2>Available Book</h2>
+<form asp-controller="Book" asp-action="Available">
+	<p>
+		<label>Book Title &nbsp;<input type="text" name="searchString" /></label>
+		<input type="submit" value="Search" />&nbsp;&nbsp;&nbsp;&nbsp;
+		<div class=" text-end">
+			<a asp-action="Available" class="btn btn-primary text-primary">Refresh</a>
+			<a asp-action="Index" class="btn btn-primary text-warning">Back </a>
+		</div>
+	</p>
+</form>
+<table class="table">
+	
+	<thead>
+		<tr>
+			<th>
+				@Html.DisplayNameFor(Model => Model.Title)
+			</th>
+			<th>
+				@Html.DisplayNameFor(Model => Model.Author)
+			</th>
+			<th>
+				@Html.DisplayNameFor(Model => Model.CategoryName)
+			</th>
+		</tr>
+
+	</thead>
+	<tbody>
+
+		@foreach (Book i in Model)
+		{
+			<tr>
+				<td>
+					@Html.DisplayFor(modelItem => i.Title)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => i.Author)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => i.CategoryName)
+				</td>
+				<td>
+
+					<a asp-action="Borrow" asp-route-BookTitle="@i.Title" asp-route-id="@i.Id" class="btn btn-secondary text-primary">Borrow</a>&nbsp;
+					
+					
+
+				</td>
+			</tr>
+			
+
+
+		}
+		
+</table>
+
+
+
